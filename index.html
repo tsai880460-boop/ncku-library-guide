@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-Hant">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="成大圖書館總圖互動導覽原型：探索樓層、特色空間、活動及讀者服務。">
+  <title>成圖探索｜成大圖書館智慧導覽</title>
+  <style>
+:root{--ink:#172f35;--muted:#617378;--teal:#176d69;--forest:#164644;--mint:#e7f1ea;--paper:#f6f4ec;--white:#fffefa;--line:#d9e3df;--gold:#d6a24d;--shadow:0 18px 50px #173b3520;--radius:22px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);line-height:1.65}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c1842a;outline-offset:3px}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{max-width:1260px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;gap:20px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:800;white-space:nowrap}.brandmark{display:grid;place-items:center;background:var(--teal);color:white;width:38px;height:38px;border-radius:10px;font-size:22px}.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:600}.navlinks{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:700}.navlinks a{color:var(--ink)}.nav .pill{font-size:12px}.wrap{max-width:1260px;margin:auto;padding:32px 30px 60px}.hero{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:30px;background:var(--forest);color:white;border-radius:30px;padding:40px 44px;overflow:hidden;position:relative}.hero:before{content:"";position:absolute;width:400px;height:400px;border:1px solid #ffffff18;border-radius:50%;right:-140px;top:-155px;box-shadow:0 0 0 70px #ffffff06,0 0 0 135px #ffffff04;pointer-events:none}.hero>*{position:relative}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:700;color:#b6ded0}.hero h1{font-weight:850;font-size:clamp(34px,4.2vw,62px);letter-spacing:-.04em;line-height:1.18;margin:12px 0 14px}.hero p{max-width:580px;color:#d6e9e1;margin:0 0 22px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:750;background:var(--teal);color:white;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}.btn:hover{filter:brightness(1.08);text-decoration:none}.btn-light{background:#e7f1e9;color:var(--forest)}.btn-ghost{background:#ffffff0b;color:white;border:1px solid #ffffff5e}.hero-side{background:#ffffff0b;border:1px solid #ffffff26;border-radius:22px;padding:20px 23px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.hero-side .label{color:#c8e4d9;font-size:13px}.hero-side strong{font-size:32px;display:block;line-height:1.2;margin:8px 0}.hero-side p{font-size:13px;margin:6px 0 0}.hero-side hr{border:0;border-top:1px solid #ffffff32;width:100%;margin:15px 0}.pill{display:inline-block;background:#e3f0e8;border:1px solid #cde4d6;color:#28644c;padding:3px 10px;border-radius:30px;font-size:12px;font-weight:700}.notice{margin:16px 0 0;padding:13px 18px;border-radius:14px;background:#fff6de;border:1px solid #eddfb9;color:#754d0b;font-size:14px}.notice a{color:#805700;text-decoration:underline}.notice span{display:block}.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:36px 0 12px}.section-title h2{font-size:25px;line-height:1.3;margin:0}.section-title p{margin:5px 0 0;color:var(--muted);font-size:14px}.small{color:var(--muted);font-size:12px}.main-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 24px #233e3710;overflow:hidden}.panel-title{padding:19px 22px 15px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.panel-title h2{font-size:18px;margin:0}.panel-title p{margin:2px 0 0;color:var(--muted);font-size:12px}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--mint);color:var(--teal);font-size:21px}.floors{display:grid;grid-template-columns:155px 1fr;min-height:490px}.floorlist{padding:12px;background:#edf2ed;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px}.floor-btn{text-align:left;border:1px solid transparent;color:var(--ink);background:transparent;padding:9px 10px;border-radius:10px;display:flex;align-items:center;gap:8px;width:100%;font-weight:700;font-size:12px;line-height:1.2;min-height:43px}.floor-btn b{font-size:18px;min-width:31px}.floor-btn:hover{background:#dfece3}.floor-btn.active{background:var(--teal);color:white;box-shadow:0 3px 7px #1e6f6450}.floor-detail{padding:19px 20px}.floor-heading{display:flex;gap:12px;align-items:center;margin-bottom:8px}.floor-number{font-size:31px;color:var(--teal);font-weight:850;line-height:1;background:var(--mint);border-radius:13px;min-width:62px;padding:14px 8px;text-align:center}.floor-detail h3{margin:0;font-size:21px;line-height:1.35}.floor-detail p{font-size:13px;color:var(--muted);margin:6px 0 14px}.tag{background:#eff3ed;border:1px solid #dae5db;border-radius:6px;padding:4px 8px;margin:0 5px 6px 0;font-size:12px;display:inline-block}.zones{display:grid;gap:7px;margin-top:10px}.zone{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);padding:10px 11px;border-radius:10px;background:var(--white);width:100%;color:var(--ink)}.zone:hover{background:#f1f7f1;border-color:#81b3a2}.zone b{font-size:14px}.zone small{display:block;color:var(--muted);font-size:12px}.zone em{font-style:normal;color:var(--teal);font-size:19px}.floorlinks{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700}.chat-panel{display:flex;flex-direction:column;height:570px}.chat-panel .panel-title .pill{margin-left:auto}.messages{overflow:auto;flex:1;padding:17px 18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(#f8faf5,#fffefa)}.message{display:flex;gap:8px;align-items:flex-start}.message.user{justify-content:flex-end}.avatar{min-width:28px;height:28px;display:grid;place-items:center;background:var(--teal);border-radius:9px;color:white;font-weight:800;font-size:13px}.bubble{max-width:89%;background:white;border:1px solid var(--line);border-radius:15px;padding:10px 13px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:var(--forest);color:white;border-color:var(--forest);border-bottom-right-radius:4px}.bot .bubble{border-top-left-radius:4px}.chatlinks{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.chatlinks a,.chatlinks button{background:var(--mint);border:1px solid #cee2d2;color:var(--teal);font-size:12px;border-radius:8px;padding:4px 7px;text-decoration:none}.quick{padding:10px 15px 5px;display:flex;gap:6px;overflow:auto}.chip{white-space:nowrap;background:#f0f5eb;color:var(--forest);border:1px solid #d7e5d6;border-radius:32px;padding:6px 10px;font-size:12px;font-weight:650}.chip:hover,.chip.active{background:var(--teal);color:white;border-color:var(--teal)}.composer{padding:10px 14px 13px;display:flex;gap:8px;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;border:1px solid #cbd8d2;border-radius:12px;background:white;padding:10px 12px;outline:none}.composer button{padding:10px 15px}.chatfooter{padding:0 15px 10px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}.linkbtn{border:0;background:none;color:var(--teal);font-size:inherit;text-decoration:underline;padding:0}.event-grid,.feature-grid,.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.event,.feature,.route{border:1px solid var(--line);border-radius:18px;background:var(--white);padding:17px 19px;display:flex;flex-direction:column;gap:7px;min-width:0}.event{border-top:4px solid var(--teal)}.event.upcoming{border-top-color:#ce9848}.event.past{border-top-color:#adb7b2;opacity:.89}.event h3,.feature h3,.route h3{font-size:17px;line-height:1.4;margin:0}.event p,.feature p,.route p{font-size:13px;color:var(--muted);margin:0}.event a,.feature a{font-weight:700;font-size:13px;margin-top:auto}.event-top{display:flex;justify-content:space-between;align-items:center;gap:7px}.event .status{font-size:12px;font-weight:800;color:#26694d}.event.upcoming .status{color:#946619}.event.past .status{color:var(--muted)}.event-place{font-size:12px;font-weight:750;color:var(--teal)}.filter{display:flex;flex-wrap:wrap;gap:6px}.feature{gap:9px;position:relative}.feature .ico{font-size:23px;background:var(--mint);width:44px;height:44px;display:grid;place-items:center;border-radius:13px}.feature .at{font-size:12px;font-weight:800;color:var(--teal);position:absolute;right:19px;top:23px}.route{gap:10px}.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}.steps li{display:flex;gap:8px;font-size:13px;align-items:center}.steps b{display:grid;place-items:center;background:var(--mint);color:var(--teal);border-radius:7px;min-width:32px;height:29px;font-size:12px}.route .btn{margin-top:auto;font-size:13px}.footer{border-top:1px solid var(--line);background:#eceee7;padding:22px 30px}.footer-inner{max-width:1200px;margin:auto;display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--muted)}.footer a{font-weight:700}.footer-links{display:flex;gap:16px;flex-wrap:wrap}.empty{grid-column:1/-1;background:var(--white);padding:25px;border-radius:16px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}dialog{border:1px solid var(--line);border-radius:20px;background:var(--white);padding:24px;max-width:min(560px,92vw);color:var(--ink);box-shadow:var(--shadow)}dialog::backdrop{background:#153e3c99}dialog h2{margin:0 0 8px}dialog p{margin:10px 0;color:var(--muted)}dialog form{text-align:right;margin-top:15px}section{scroll-margin-top:90px}
+@media(max-width:960px){.main-grid{grid-template-columns:1fr}.chat-panel{height:540px}.hero{grid-template-columns:1fr .8fr}.event-grid,.feature-grid,.route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.nav{padding:10px 15px}.navlinks{gap:12px;font-size:12px}.navlinks .wide{display:none}.nav .pill{display:none}.wrap{padding:15px 14px 40px}.hero{grid-template-columns:1fr;padding:26px 22px;gap:18px;border-radius:23px}.hero h1{font-size:40px}.hero-side{padding:14px 17px}.hero-side strong{font-size:25px}.hero-side hr{margin:10px 0}.section-title{align-items:flex-start;flex-direction:column;margin-top:28px}.floors{grid-template-columns:90px 1fr}.floorlist{padding:8px;gap:4px}.floor-btn{padding:8px 6px;gap:1px;flex-direction:column;text-align:center;font-size:10px}.floor-btn b{font-size:17px}.floor-detail{padding:13px}.floor-heading{gap:8px}.floor-number{font-size:23px;min-width:44px;padding:10px 4px}.floor-detail h3{font-size:16px}.panel-title{padding:15px}.event-grid,.feature-grid,.route-grid{grid-template-columns:1fr}.message .bubble{max-width:90%}.chat-panel{height:530px}.chat-panel .panel-title .pill{font-size:10px}.footer{padding:18px 15px}.section-title h2{font-size:22px}}
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&amp;display=swap" rel="stylesheet">
+  <style id="library-theme">
+:root{--ink:#18302b;--muted:#53665f;--teal:#1d4a40;--forest:#17443a;--mint:#dde8e1;--paper:#e8ede6;--white:#fbfbf6;--line:#c7d2c8;--wine:#8a2a35;--wood:#2b1d16;--wood2:#4a3426;--radius:4px;--shadow:0 10px 30px #2b1d1630}
+body{background:var(--paper);background-image:repeating-linear-gradient(90deg,transparent 0 119px,#0000000a 119px 120px)}
+h1,h2,h3,.floor-number,.brand>span,.hero-side strong{font-family:"Noto Serif TC","Songti TC","PMingLiU","Noto Serif CJK TC",serif}
+a{color:var(--wine)}
+header{background:var(--wood);border-bottom:4px solid var(--wood2);color:#f1ece4}
+.brand{color:#f1ece4}.brand small{color:#c9b9a6}
+.brandmark{background:var(--wine);border-radius:2px 5px 5px 2px;box-shadow:inset 5px 0 0 #00000040;color:#fff}
+.navlinks a{color:#f1ece4;border-bottom:2px solid transparent;padding:4px 0}.navlinks a:hover{text-decoration:none;border-color:#e6d8c3}
+.nav .pill{background:transparent;border:1px solid #c9b9a6;color:#e6d8c3;border-radius:2px;letter-spacing:.1em}
+.wrap{padding-top:0}
+.hero{background:var(--forest);border-radius:0;padding:56px 48px 0;margin:0 -30px;align-items:end;gap:34px;border-bottom:0}
+.hero:before{display:none}
+.hero>div:first-child{padding-bottom:36px}
+.hero .eyebrow{color:#cfe3da;letter-spacing:.3em}
+.hero h1{font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.hero p{color:#dcebe4}
+.btn{border-radius:2px;background:var(--wine);letter-spacing:.05em}
+.btn-light{background:#f6f3ea;color:var(--forest)}.btn-ghost{border-color:#f6f3ea99;color:#f6f3ea;background:transparent}
+.hero-side{border-radius:2px;background:#f6f3ea;color:var(--ink);border:0;margin-bottom:36px;position:relative;box-shadow:6px 8px 0 #0000003a;background-image:repeating-linear-gradient(transparent 0 31px,#c9d6e2 31px 32px)}
+.hero-side:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--wine)}
+.hero-side .label{color:var(--wine);font-weight:700;letter-spacing:.1em}.hero-side hr{border-color:#c7d2c8}
+.hero-side p{color:var(--muted)}.hero-side a{color:var(--wine)!important}
+.shelf{grid-column:1/-1;display:flex;align-items:flex-end;gap:3px;height:96px;margin:0 -48px;padding:0 48px;overflow:hidden}
+.spine{flex:1;min-width:10px;border-radius:2px 2px 0 0;position:relative}
+.spine:after{content:"";position:absolute;left:22%;right:22%;top:18%;height:3px;background:#ffffff66;box-shadow:0 8px 0 #ffffff4d}
+.spine.lean{transform:rotate(8deg);transform-origin:bottom;margin:0 6px}
+.plank{grid-column:1/-1;height:20px;margin:0 -48px;background:var(--wood);box-shadow:inset 0 3px 0 var(--wood2)}
+.notice{background:#f6efe0;border:1px solid #d9c9a4;border-left:5px solid var(--wine);border-radius:2px;color:#4a3a1a}.notice a{color:var(--wine)}
+.section-title{margin-top:56px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.section-title h2{font-size:30px;font-weight:900}
+.section-title h2:before{content:"§ ";color:var(--wine)}
+.panel{border-radius:2px;background:var(--white);border:1px solid var(--line);box-shadow:5px 6px 0 #17443a22}
+.panel-title{background:#f1f2e9}
+.mark{border-radius:2px;background:var(--forest);color:#f6f3ea}
+.floorlist{background:var(--wood);border-right:0}
+.floor-btn{color:#e8dccb;border-radius:2px;border-left:3px solid transparent}
+.floor-btn:hover{background:#4a3426;color:#fff}
+.floor-btn.active{background:#f6f3ea;color:var(--ink);border-left-color:var(--wine);box-shadow:none}
+.floor-number{background:var(--forest);color:#f6f3ea;border-radius:2px 6px 6px 2px;box-shadow:inset 6px 0 0 #00000035}
+.tag{background:#fff;border:1px solid var(--line);border-radius:2px;border-bottom:2px solid var(--wine)}
+.zone{border-radius:2px;border-style:dashed}.zone:hover{background:#f1f2e9;border-color:var(--wine)}.zone em{color:var(--wine)}
+.messages{background:repeating-linear-gradient(#fbfbf6 0 35px,#e3e9e2 35px 36px)}
+.avatar{background:var(--wine);border-radius:2px}
+.bubble{border-radius:2px;background:#fff}.user .bubble{background:var(--forest);border-radius:2px}.bot .bubble{border-radius:2px;border-left:3px solid var(--wine)}
+.chatlinks a,.chatlinks button{background:#f1f2e9;border-radius:2px;color:var(--wine);border-color:var(--line)}
+.chip{border-radius:2px;background:#f1f2e9;color:var(--forest);border-color:var(--line)}
+.chip:hover,.chip.active{background:var(--forest);border-color:var(--forest)}
+.composer input{border-radius:2px}
+.linkbtn{color:var(--wine)}
+.event,.feature,.route{border-radius:2px;background-color:#fdfdf8;background-image:repeating-linear-gradient(transparent 0 27px,#d4dfe8 27px 28px);background-position:0 54px;border:1px solid var(--line);border-top:4px solid var(--wine);box-shadow:4px 5px 0 #17443a1c;padding-bottom:30px;position:relative}
+.event:after,.feature:after,.route:after{content:"";position:absolute;left:50%;bottom:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--paper);box-shadow:inset 1px 2px 2px #0003}
+.event h3,.feature h3,.route h3{font-weight:900}
+.event.upcoming{border-top-color:var(--forest)}.event.past{border-top-color:#9aa59f}
+.event .status{color:var(--forest)!important}.event.past .status{color:var(--muted)!important}
+.event-place{color:var(--wine)}
+.feature .ico{background:var(--forest);border-radius:2px 5px 5px 2px;box-shadow:inset 4px 0 0 #00000035}
+.feature .at{color:var(--wine)}
+.steps b{background:var(--forest);color:#f6f3ea;border-radius:2px}
+.pill{background:#f1f2e9;border:1px solid var(--line);color:var(--forest);border-radius:2px}
+.footer{background:var(--wood);color:#d9cdbc;border-top:4px solid var(--wood2)}.footer-inner{color:#d9cdbc}.footer a{color:#f1ece4;text-decoration:underline}
+dialog{border-radius:2px;border:0;border-top:6px solid var(--wine);background:#fdfdf8}
+dialog::backdrop{background:#17443acc}
+@media(max-width:660px){.hero{margin:0 -14px;padding:30px 20px 0;border-radius:0}.shelf,.plank{margin:0 -20px;padding:0 20px}.shelf{height:64px}.plank{padding:0}.section-title h2{font-size:23px}}
+</style>
+  <style id="theme-sections">
+/* 活動：信封 */
+.event-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.env{position:relative;--paper2:#f1e8d3;--edge:#d8c9a6}
+.env summary{list-style:none;cursor:pointer;display:block;position:relative;height:190px;background:var(--paper2);border:1px solid var(--edge);box-shadow:4px 6px 0 #2b1d1622;overflow:hidden;padding:20px 18px}
+.env summary::-webkit-details-marker{display:none}
+.env summary:before,.env summary:after{content:"";position:absolute;bottom:0;width:50%;height:62%;background:linear-gradient(var(--paper2),var(--paper2));pointer-events:none}
+.env summary:before{left:0;clip-path:polygon(0 0,100% 100%,0 100%);background:#e6dbc0}
+.env summary:after{right:0;clip-path:polygon(100% 0,100% 100%,0 100%);background:#e6dbc0}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:#e9dec4;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid var(--edge);transform-origin:top;z-index:1}
+.env[open] .flap{transform:scaleY(-1);opacity:.55;z-index:0}
+.env .stamp{position:absolute;right:14px;top:12px;z-index:3;border:2px dashed var(--wine);color:var(--wine);background:#fbf7ea;font-size:11px;font-weight:800;padding:6px 7px;transform:rotate(3deg);max-width:92px;text-align:center;line-height:1.25;outline:3px solid #fbf7ea;outline-offset:-1px}
+.env .postmark{position:absolute;right:92px;top:16px;z-index:3;width:56px;height:56px;border:2px solid #4a3426aa;border-radius:50%;color:#4a3426aa;font-size:10px;font-weight:800;display:grid;place-items:center;text-align:center;line-height:1.15;transform:rotate(-12deg)}
+.env .addr{position:absolute;left:18px;right:18px;bottom:20px;z-index:3;display:block}
+.env .addr small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;margin-bottom:3px}
+.env .addr b{display:block;font:900 16px/1.35 "Noto Serif TC","Songti TC","PMingLiU",serif;color:var(--ink);padding-right:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.env .addr em{display:block;font-style:normal;color:var(--wine);font-size:12px;font-weight:700;margin-top:4px}
+.env .seal{position:absolute;left:50%;top:42%;margin:-20px 0 0 -20px;width:40px;height:40px;border-radius:50%;background:var(--wine);color:#f6e7d0;font:900 17px "Noto Serif TC",serif;display:grid;place-items:center;z-index:4;box-shadow:inset 0 0 0 3px #ffffff25,2px 3px 0 #0003}
+.env.upcoming .seal{background:var(--forest)}.env.past .seal{background:#7b847f}.env.past summary{filter:saturate(.6)}
+.env .hint{position:absolute;right:14px;bottom:8px;z-index:4;font-size:11px;color:var(--muted)}
+.env[open] .hint{visibility:hidden}
+.env summary:focus-visible{outline:3px solid #c1842a;outline-offset:3px}
+.env .letter{background:#fffefa;border:1px solid var(--line);border-top:0;margin:0 10px;padding:18px 18px 20px;background-image:repeating-linear-gradient(transparent 0 27px,#d4dfe8 27px 28px);box-shadow:3px 5px 0 #2b1d1618;animation:pull .35s ease-out}
+@keyframes pull{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+.env .letter h3{font-size:17px;margin:0 0 6px}.env .letter .when{color:var(--wine);font-weight:700;font-size:13px}
+.env .letter p{font-size:13px;line-height:28px;margin:0 0 6px;color:var(--ink)}
+.env .letter a{display:inline-block;margin-top:6px;font-weight:800;font-size:13px;border-bottom:2px solid var(--wine);text-decoration:none}
+/* 特色空間：卡片目錄抽屜 */
+.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;background:var(--wood);padding:20px;border-radius:2px;box-shadow:inset 0 0 0 3px var(--wood2),5px 6px 0 #2b1d1633}
+.drawer{display:block}
+.drawer summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(#6b4a2f,#5a3d27);border:1px solid #2b1d16;border-radius:2px;padding:14px 16px;min-height:78px;box-shadow:inset 0 2px 0 #ffffff22,inset 0 -3px 0 #0003}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary:focus-visible{outline:3px solid #e8c47a;outline-offset:2px}
+.drawer .label{flex:1;background:#f3ecd8;border:2px solid #c9a24d;color:var(--ink);font:900 15px/1.3 "Noto Serif TC","Songti TC","PMingLiU",serif;padding:8px 12px;box-shadow:inset 0 0 0 2px #f3ecd8,inset 0 0 0 3px #c9a24d66}
+.drawer .label small{display:block;font:800 11px "Noto Sans TC",sans-serif;letter-spacing:.15em;color:var(--wine)}
+.drawer .knob{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dc9b,#b8892f 70%);box-shadow:1px 2px 0 #0006;flex:none}
+.drawer[open] summary{background:linear-gradient(#7b5636,#664529)}
+.drawer .card{background:#fdfbf1;margin:0 10px;padding:16px 16px 18px;border:1px solid #d5cbb0;border-top:0;background-image:repeating-linear-gradient(transparent 0 27px,#e0d9c3 27px 28px);animation:pull .3s ease-out;position:relative}
+.drawer .card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--wine)}
+.drawer .ico{width:auto;height:auto;background:none;box-shadow:none;font-size:24px;margin-bottom:2px;display:block}
+.drawer .card h3{font-size:16px;margin:0 0 2px}.drawer .callno{color:var(--wine);font-weight:800;font-size:12px;margin:0 0 8px}
+.drawer .card p{font-size:13px;line-height:1.7;margin:0 0 10px;color:var(--ink)}
+.drawer .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.drawer .actions a{font-weight:800;font-size:13px}
+/* 路線：借閱證 */
+.route{background:#f8f4e6;background-image:none;border:1px solid #cfc4a6;border-top:1px solid #cfc4a6;box-shadow:5px 6px 0 #17443a22;padding:22px 22px 22px;position:relative;overflow:hidden}
+.route:after{display:none}
+.route .ribbon{position:absolute;right:22px;top:-1px;width:22px;height:54px;background:var(--wine);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.route .cardhead{font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:800;border-bottom:2px solid var(--ink);padding-bottom:6px;display:block;margin-right:40px}
+.route h3{font-size:22px;margin:8px 0 2px;font-weight:900}
+.route .due{list-style:none;margin:6px 0 10px;padding:0;border-top:1px solid #cfc4a6;counter-reset:n}
+.route .due li{display:grid;grid-template-columns:22px 40px 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #d9d0b6;font-size:13px}
+.route .due .no{color:var(--muted);font-size:11px;font-weight:800}
+.route .due .fl{font:900 12px "Noto Sans TC",sans-serif;color:var(--wine);border:2px solid var(--wine);border-radius:2px;text-align:center;padding:2px 0;transform:rotate(-3deg);letter-spacing:.05em}
+.route .btn{margin-top:auto}
+@media(max-width:960px){.event-grid,.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.event-grid,.feature-grid{grid-template-columns:1fr}.feature-grid{padding:14px}}
+</style>
+  
+  
+  
+ </head>
+ <body>
+  <header>
+   <div class="nav">
+    <a class="brand" href="#"><span class="brandmark" aria-hidden="true">書</span><span>成圖探索<small>NCKU LIBRARY GUIDE</small></span></a>
+    <nav class="navlinks" aria-label="主要導覽">
+     <a href="#explore">樓層</a><a href="#chat">問導覽員</a><a href="#events">活動</a><a class="wide" href="#routes">推薦行程</a>
+    </nav>
+    <span class="pill">導覽原型</span>
+   </div>
+  </header>
+  <main class="wrap">
+   <section class="hero">
+    <div>
+     <div class="eyebrow">國立成功大學圖書館 ・ 總圖書館</div>
+     <h1>一本書之外，
+      <br>
+      還有一座圖書館。</h1>
+     <p>從地下一樓的藝文與咖啡，到樓上的書籍、珍藏與靜心空間。選一層樓，或直接問我，開始你的成圖探索。</p>
+     <div class="hero-actions">
+      <a href="#explore" class="btn btn-light">開始樓層探索 ↓</a><a href="https://my.matterport.com/show/?lang=en&amp;m=NYGHVu83ERJ" class="btn btn-ghost" target="_blank" rel="noopener">360° 官方環景 ↗</a>
+     </div>
+    </div>
+    <div class="hero-side">
+     <span class="label">今日・台灣時間</span><strong id="today">讀取日期…</strong>
+     <p id="todayEvents">讀取活動…</p>
+     <hr>
+     <div class="label">開館與讀者服務</div>
+     <p>校園總圖｜臺南市大學路 1 號</p>
+     <p><a style="color:#d8eadd;text-decoration:underline" href="https://www.lib.ncku.edu.tw/service/access/openhours.php" target="_blank" rel="noopener">查詢官方開館資訊 ↗</a></p>
+    </div>
+    <div class="shelf" id="shelf" aria-hidden="true"></div>
+    <div class="plank" aria-hidden="true"></div>
+   </section>
+   <div class="notice" id="notices" hidden aria-live="polite"></div>
+   <section id="explore">
+    <div class="section-title">
+     <div>
+      <h2>探索總圖每一層</h2>
+      <p>點選樓層，再點選特色區域以了解使用方式。</p>
+     </div>
+     <a href="https://www.lib.ncku.edu.tw/guide/floor.php" target="_blank" rel="noopener" class="small">官方樓層平面圖 ↗</a>
+    </div>
+    <div class="main-grid">
+     <div class="panel">
+      <div class="panel-title">
+       <div class="mark" aria-hidden="true">▥</div>
+       <div>
+        <h2>樓層索引</h2>
+        <p>依實際樓層排列（非比例平面圖）</p>
+       </div>
+      </div>
+      <div class="floors">
+       <div class="floorlist" id="floorlist" role="group" aria-label="選擇樓層"></div>
+       <div class="floor-detail" id="floorDetail" aria-live="polite"></div>
+      </div>
+     </div>
+     <div class="panel chat-panel" id="chat">
+      <div class="panel-title">
+       <div class="mark" aria-hidden="true">✳</div>
+       <div>
+        <h2>智慧導覽員</h2>
+        <p>根據已整理的官方知識庫回答</p>
+       </div>
+       <span class="pill">免登入</span>
+      </div>
+      <div class="messages" id="messages" role="log" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <div class="composer" id="chatForm" role="group" aria-label="輸入問題與送出">
+       <label class="sr-only" for="question">詢問導覽員</label><input id="question" type="text" maxlength="300" placeholder="例：我想找一個安靜讀書的地方" autocomplete="off" enterkeyhint="send"><button class="btn" id="sendChat" type="button">送出</button>
+      </div>
+      <div class="chatfooter">
+       <span>本版為知識庫問答，非即時生成式 AI。</span><button type="button" class="linkbtn" id="resetChat">清除對話</button>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="events">
+    <div class="section-title">
+     <div>
+      <h2>今天，館內有什麼活動？</h2>
+      <p id="eventsSummary">依台灣日期判斷各活動展期，請以官方公告為準。</p>
+     </div>
+     <div class="filter" id="filters">
+      <button class="chip active" data-filter="active">進行中</button><button class="chip" data-filter="upcoming">即將開始</button><button class="chip" data-filter="past">已結束</button><button class="chip" data-filter="all">全部</button>
+     </div>
+    </div>
+    <div class="event-grid" id="eventGrid"></div>
+    <p class="small"><a href="https://www.lib.ncku.edu.tw/news/news_showall.php" target="_blank" rel="noopener">查看官網最新消息與完整活動 ↗</a>　資料查核日：2026/12/23（本版不即時同步新公告）。</p>
+   </section>
+   <section id="features">
+    <div class="section-title">
+     <div>
+      <h2>值得發現的特色空間</h2>
+      <p>從藝文交流、珍本收藏到個人休息與研究。</p>
+     </div>
+    </div>
+    <div class="feature-grid" id="featureGrid"></div>
+   </section>
+   <section id="routes">
+    <div class="section-title">
+     <div>
+      <h2>依照你的需求，選一條導覽路線</h2>
+      <p>建議的參訪順序，非即時室內定位或精確行走指示。</p>
+     </div>
+    </div>
+    <div class="route-grid" id="routeGrid"></div>
+   </section>
+  </main>
+  <footer class="footer">
+   <div class="footer-inner">
+    <div>
+     <strong>成圖探索｜智慧導覽原型</strong>
+     <br>
+     依公開官網資料整理，非成大圖書館正式服務系統。
+     <br>
+     電話：(06)275-7575 分機 65760
+    </div>
+    <div class="footer-links">
+     <a href="https://www.lib.ncku.edu.tw/" target="_blank" rel="noopener">官方網站 ↗</a><a href="https://www.lib.ncku.edu.tw/service/access/accessing.php" target="_blank" rel="noopener">入館須知 ↗</a><a href="https://space.lib.ncku.edu.tw/" target="_blank" rel="noopener">空間預約 ↗</a><a href="https://ncku.primo.exlibrisgroup.com/" target="_blank" rel="noopener">館藏查詢 ↗</a>
+    </div>
+   </div>
+  </footer>
+  <dialog id="detailDialog">
+   <div id="dialogBody"></div>
+   <form method="dialog">
+    <button class="btn" type="button" id="closeDetailDialog">關閉</button>
+   </form>
+  </dialog>
+  <script>
+"use strict";
+const BASE="https://www.lib.ncku.edu.tw/", FLOOR=BASE+"guide/floor.php", PLACE=BASE+"service/place.php", OFFICIAL=BASE+"news/news_showall.php", SPACE="https://space.lib.ncku.edu.tw/", CAT="https://ncku.primo.exlibrisgroup.com/", HOURS=BASE+"service/access/openhours.php", ENTRY=BASE+"service/access/accessing.php", VR="https://my.matterport.com/show/?lang=en&m=NYGHVu83ERJ";
+const news=id=>BASE+"news/news_show_ch_news.php?news_id="+id, facility=name=>BASE+"service/facility/"+name+".php";
+const FLOORS=[
+{id:"5F",name:"研究與深度閱讀",short:"論文・研究",desc:"研究小間、校內學位論文及中文圖書。",tags:["中文圖書 733–999","本校博碩士論文","討論室","典藏閱覽組"],zones:[{name:"本校博碩士論文區",desc:"查找成大學位論文，可搭配線上論文系統。",keywords:["論文","博碩士","thesis","dissertation"],url:"https://thesis.lib.ncku.edu.tw/"},{name:"研究小間",desc:"個人研究使用；應依資格及空間系統規定預約。2026/12/29 起新增大學部學生可線上預約的短時型研究小間。",keywords:["研究小間","個人研究","carrel"],url:facility("carrel")},{name:"王唯誠贈書區",desc:"官網樓層清單列有此收藏區；實際配置請依最新平面圖或現場標示確認。",keywords:["王唯誠","贈書"],url:FLOOR}]},
+{id:"4F",name:"典藏與特色閱讀",short:"典藏・悅讀",desc:"中文圖書、成大出版品及特色閱讀空間。",tags:["中文圖書 400–732","本校出版品","討論室","典藏閱覽組"],zones:[{name:"悅讀區",desc:"以多元閱讀座位提供個人閱讀；依館方實際配置使用。",keywords:["悅讀","閱讀空間","休閒閱讀","讀書"],url:FLOOR,icon:"☕"},{name:"德國書房",desc:"珍藏自德國遠渡而來、歷經四代傳承的數千冊德文藏書，於2017年啟用。無需預約，以2–3人使用為原則，不適合討論。",keywords:["德國","德文","german","珍本","珍藏","germany"],url:facility("deutsche_bibliothek"),icon:"📚"},{name:"成大出版品專區",desc:"探索本校出版的館藏資源。",keywords:["出版品","成大出版"],url:FLOOR}]},
+{id:"3F",name:"知識查找與靜心",short:"查找・靜心",desc:"中文圖書、閱報、參考資料及學術支援服務。",tags:["中文圖書 000–399","中文參考書","討論室","期刊組"],zones:[{name:"祈禱與靜心區",desc:"位於3樓東北側。提供個人祈禱、冥想及減壓，不需預約；入內請脫鞋，請勿在此閱讀、睡覺或發出聲響。",keywords:["祈禱","靜心","冥想","禱告","信仰","meditation","prayer"],url:facility("prayer_space"),icon:"◌"},{name:"館際合作",desc:"若本館無所需文獻，可以查詢館際合作相關服務。",keywords:["館際合作","借不到","文獻","文獻傳遞","跨館","interlibrary"],url:BASE+"service/coop/main.php"},{name:"閱報與微縮資料",desc:"樓層包含閱報區、微縮資料與技術報告等資源。",keywords:["報紙","閱報","微縮","技術報告"],url:FLOOR},{name:"教育訓練室",desc:"可依館方規定與課程安排使用。",keywords:["教育訓練","訓練室"],url:PLACE}]},
+{id:"2F",name:"常用期刊與參考",short:"期刊・參考",desc:"中外文現期期刊與參考資料，也有團體討論室。",tags:["中文現期期刊","外文現期期刊","期刊工具書","西文參考書","討論室","推廣服務組"],zones:[{name:"現期期刊區",desc:"查找近期中外文期刊；2026/12/23–24進行配置調整，可能有噪音。",keywords:["現期期刊","期刊","雜誌","journal","periodical"],url:FLOOR},{name:"西文參考書區",desc:"查閱外文參考工具書。",keywords:["西文參考書","外文參考","工具書"],url:FLOOR}]},
+{id:"1F",name:"服務、展覽與交流",short:"入口・展藝",desc:"主入口、服務台、資訊檢索與多元藝文展示活動，適合初次來訪。",tags:["聯合櫃台","存物室","館藏查詢","典藏閱覽組","知識服務組"],zones:[{name:"i 服務台",desc:"借還書、辦證及參考諮詢；服務時間與開館時間不同。",keywords:["借書","還書","辦證","服務台","諮詢","借還","checkout","library card"],url:HOURS},{name:"理泊區",desc:"由書架區、大平台及展示牆區構成，可辦理藝文展覽或演講等活動。",keywords:["理泊","平台","展示牆","libre"],url:facility("libre"),icon:"▤"},{name:"東側多功能閱覽區",desc:"學術、藝文演講及展覽場域；常見主題書展及講座。",keywords:["東側","多功能","主題書展","老人與海"],url:facility("mult_area"),icon:"◈"},{name:"Spark 創意角",desc:"小型講座與工作坊空間，有可組合座位、階梯座位及投影設備；沒有活動時可作一般閱覽。",keywords:["spark","創意角","工作坊","階梯"],url:facility("spark"),icon:"✳"},{name:"一樓大廳",desc:"入口與展覽區，常見成果展與主題活動。",keywords:["大廳","入口","移動圖書館","成果展"],url:PLACE}]},
+{id:"B1",name:"藝文、影音與休憩",short:"藝文・影音",desc:"藝術走廊、會議廳、視聽活動與咖啡休憩。",tags:["圖書館會議廳","採編組","綜合館務組","系統資訊組","館長室"],zones:[{name:"藝術走廊",desc:"館內藝文展出的場地，展期依館方活動公告。",keywords:["藝術走廊","藝廊","畫展","美術","art gallery"],url:facility("gallery"),icon:"▧"},{name:"品藏小館",desc:"位於B1藝術走廊的餐飲休憩空間。2026/12/10起公告週一至週五10:00–18:00；週末及國定假日休息，特殊活動另公告。",keywords:["品藏","咖啡","餐飲","甜點","吃","coffee","cafe","休息"],url:news(6694),icon:"☕"},{name:"大團體視聽室",desc:"電影及主題影展的重要空間，活動須依場次公告及報名規定。",keywords:["電影","影展","視聽","爆米花","film","movie"],url:PLACE,icon:"▶"},{name:"自修區",desc:"提供個人自修，實際開放時間請參閱官網。",keywords:["自修","自習","安靜","study"],url:HOURS},{name:"圖書館會議廳",desc:"館內會議及講座場地，依館方場地服務規定使用。",keywords:["會議廳","會議","講座"],url:PLACE}]},
+{id:"B2",name:"外文典藏與歷史期刊",short:"外文・典藏",desc:"外文圖書與較早的裝訂期刊、報紙合訂本。",tags:["外文圖書","裝訂期刊","報紙合訂本","過大圖書與期刊","討論室","化學摘要區"],zones:[{name:"外文圖書區",desc:"查詢外文館藏後，依索書號及書架標示尋找。",keywords:["外文書","外文圖書","英文書","english books","foreign books"],url:CAT},{name:"裝訂期刊與合訂報紙",desc:"查找裝訂期刊、合訂報紙或較早期文獻。",keywords:["舊期刊","裝訂期刊","合訂","舊報紙","back issues"],url:FLOOR}]},
+{id:"B3",name:"停車場",short:"停車",desc:"地下三樓為停車空間；不是一般館藏閱覽樓層。",tags:["停車場"],zones:[{name:"停車場",desc:"實際可停車資格、入口和管理規定請洽校方或現場管理人員。",keywords:["停車","車位","parking"],url:FLOOR}]}
+];
+const EVENTS=[
+{id:"mobile",title:"成大Book一市：移動圖書館成果展",start:"2026-12-15",end:"2027-01-07",floor:"1F",place:"1樓大廳",kind:"成果展",desc:"認識服務學習如何結合館藏與學生專業，走入臺南、高雄、雲林的校園與社區。",url:news(6698),keywords:["移動圖書館","book一市","成果展"]},
+{id:"postcard",title:"點點心意・聖誕／新年祝福明信片",start:"2026-12-11",end:"2027-01-20",floor:"1F",place:"1樓平台區",kind:"互動體驗",desc:"在現場用簡單媒材製作明信片，寫下祝福並投入圖書館祝福郵筒；自由參加。",url:news(6695),keywords:["明信片","聖誕","新年","祝福"]},
+{id:"hemingway",title:"一冊一世界IX：海明威《老人與海》",start:"2026-10-15",end:"2027-01-31",floor:"1F",place:"東側多功能閱覽區",kind:"主題書展",desc:"以海明威與經典作品為核心的文學主題展，開館日參觀。",url:news(6598),keywords:["老人與海","海明威","一冊一世界"]},
+{id:"lecture",title:"共讀海明威：探究文字冰山",start:"2027-01-11",end:"2027-01-11",time:"14:00–16:00",floor:"1F",place:"東側多功能閱覽區",kind:"專題講座",desc:"由陳夏民總編輯分享閱讀海明威的經驗，請參閱公告報名。",url:news(6684),keywords:["共讀","陳夏民","講座","海明威"]},
+{id:"film1",title:"爆米花馬拉松｜小雨愛蜜莉",start:"2027-01-19",end:"2027-01-19",time:"14:00",floor:"B1",place:"大團體視聽室",kind:"電影",desc:"寒假主題影展場次，依官網報名與入場說明參加。",url:news(6701),keywords:["爆米花","影展","電影","愛蜜莉"]},
+{id:"film2",title:"爆米花馬拉松｜年少時代",start:"2027-01-26",end:"2027-01-26",time:"14:00",floor:"B1",place:"大團體視聽室",kind:"電影",desc:"寒假主題影展場次。",url:news(6701),keywords:["爆米花","影展","電影","年少時代"]},
+{id:"film3",title:"爆米花馬拉松｜壁花男孩",start:"2027-02-02",end:"2027-02-02",time:"14:00",floor:"B1",place:"大團體視聽室",kind:"電影",desc:"寒假主題影展場次。",url:news(6701),keywords:["爆米花","影展","電影","壁花"]},
+{id:"film4",title:"爆米花馬拉松｜艾蜜莉的異想世界",start:"2027-02-17",end:"2027-02-17",time:"14:00",floor:"B1",place:"大團體視聽室",kind:"電影",desc:"寒假主題影展場次。",url:news(6701),keywords:["爆米花","影展","電影","艾蜜莉"]},
+{id:"film5",title:"爆米花馬拉松｜白日夢冒險王",start:"2027-02-23",end:"2027-02-23",time:"18:30",floor:"B1",place:"大團體視聽室",kind:"電影",desc:"寒假主題影展場次。",url:news(6701),keywords:["爆米花","影展","電影","白日夢"]},
+{id:"film6",title:"爆米花馬拉松｜喵的奇幻漂流",start:"2027-03-02",end:"2027-03-02",time:"18:30",floor:"B1",place:"大團體視聽室",kind:"電影",desc:"寒假主題影展場次。",url:news(6701),keywords:["爆米花","影展","電影","奇幻漂流"]},
+{id:"borrow",title:"品藏小館 × 成圖｜借書續命計畫",start:"2027-01-01",end:"2027-12-31",floor:"B1",place:"品藏小館／總圖",kind:"閱讀推廣",desc:"具有個人借書權的符合資格讀者，每月借閱量前十名可獲下午茶獎勵；資格及活動細則見公告。",url:news(6707),keywords:["品藏","續命","借閱王"]},
+{id:"art",title:"成大美術社期末成果展｜壹疑乙藝",start:"2026-12-11",end:"2026-12-18",floor:"B1",place:"藝術走廊",kind:"藝文展",desc:"美術社社員的期末作品展。",url:news(6696),keywords:["美術","壹疑乙藝","藝文"]},
+{id:"stars",title:"全國大學天文社聯盟 × 成大天文社攝影展",start:"2026-12-08",end:"2026-12-17",floor:"1F",place:"理泊區展示牆",kind:"攝影展",desc:"星空與天文攝影作品。",url:news(6690),keywords:["天文","攝影","星空"]}
+];
+const NOTICES=[
+{start:"2026-12-19",end:"2027-01-07",text:"期末考管制：同時段總館校外讀者上限50人，超額須等候。",url:news(6691)},
+{start:"2026-12-23",end:"2026-12-24",text:"2F現刊區、4F悅讀區調整書架與桌椅，可能有施工聲響。",url:news(6703)},
+{start:"2026-12-25",end:"2026-12-25",text:"行憲紀念日總館閉館。",url:news(6693)},
+{start:"2026-12-28",end:"2026-12-28",text:"研究小間因系統調整暫停借用。",url:news(6706)},
+{start:"2026-12-28",end:"2027-01-07",text:"期末考期間每日延長至22:30閉館（仍需留意特殊閉館公告）。",url:news(6702)}
+];
+const ROUTES=[
+{title:"初次到訪",desc:"先認識服務與展覽，再感受藝文空間。",steps:[["1F","主入口與 i 服務台"],["1F","理泊區及多功能閱覽區"],["B1","藝術走廊"]],keywords:["第一次","初次","新生","導覽","參觀","first visit"]},
+{title:"讀書與研究",desc:"前往合適的館藏樓層，並了解研究空間。",steps:[["1F","資訊檢索／服務台"],["3F","中文圖書與參考資料"],["5F","學位論文與研究小間"]],keywords:["讀書","研究","找書","考試","study"]},
+{title:"特色文化小旅行",desc:"探索珍本、靜心空間與展覽。",steps:[["1F","藝文展覽與理泊區"],["3F","祈禱與靜心區（安靜參觀）"],["4F","德國書房"],["B1","藝術走廊與品藏小館"]],keywords:["特色","景點","好逛","文化","秘境","特殊","小旅行"]}
+];
+const SERVICES=[
+{keys:["外校","校外","外賓","訪客","入館","小朋友","visitor","guest","進館"],text:"入館資格須以官方入館須知為準。校內教職員工生可憑有效證件刷卡入館；一般外賓需依館方規定辦理換證或登記。期末考可能限制校外讀者人數。",links:[["入館須知",ENTRY],["最新公告",OFFICIAL]]},
+{keys:["開館","閉館","幾點","營業時間","hours","open","星期日","週末","假日"],text:"總圖一般學期間週一至週五08:00–22:00，週六日09:00–22:00；寒暑假週一至週六09:00–18:00、週日閉館。館方可能因假日或期末考調整時間，請以官網今日開館資訊為準。",links:[["官方開放時間",HOURS],["最新公告",OFFICIAL]]},
+{keys:["討論室","團體討論","小組","group study","討論","分組"],text:"B2、2F、3F、4F、5F設有討論室。限本校教職員工生，至少3人，使用空間管理系統預約，單次最多4小時；報到時三位預約者需到場刷有效證件。",links:[["討論室規定",facility("group_study")],["空間預約",SPACE]]},
+{keys:["索書號","館藏","查書","書在哪","分類號","查詢書","書籍","catalog","call number","找書"],text:"先使用館藏目錄查詢書名、館藏地及索書號：中文分類號000–399在3F，400–732在4F，733–999在5F；外文圖書在B2。請以個別館藏顯示的位置為準。",links:[["館藏目錄",CAT],["官方樓層圖",FLOOR]]},
+{keys:["預約","訂位","reservation","reserve"],text:"讀者可前往空間管理系統查看符合身分的研究小間、討論室等可預約空間。各空間資格及使用規定不同。",links:[["空間管理系統",SPACE],["場地服務",PLACE]]},
+{keys:["新k館","k館","learning commons"],text:"新K館不在總圖，位於敬業三舍一、二樓，主要是學習共享空間，提供團體交流與寧靜閱讀等區域。開放及入館資格請查官網。",links:[["新K館介紹",facility("knowledge")]]},
+{keys:["環景","360","3d","實景","virtual tour","平面圖","地圖","floor plan"],text:"你可以使用官方樓層平面圖與 Matterport 360° 環景，看到實際館內空間。本站樓層索引不是比例地圖，沒有即時室內定位。",links:[["官方平面圖",FLOOR],["360° 官方環景",VR]]},
+{keys:["地址","交通","電話","聯絡","contact","address"],text:"成大總圖位於臺南市大學路1號，聯絡電話(06)275-7575 分機65760。實際交通路線與館區位置請由官網確認。",links:[["官方網站",BASE]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const normalize=s=>s.toLowerCase().replace(/[０-９Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\s+/g,"").replace(/[？?！!。,.，、：:]/g,"");
+const dateKey=(d=new Date())=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+let today=dateKey(),currentFloor="1F",eventFilter="active",lastFloor=null,lastZone=null;
+const status=(e,day=today)=>day<e.start?"upcoming":day>e.end?"past":"active";
+const statusLabel={active:"進行中／展期內",upcoming:"即將開始",past:"已結束"};
+const dateText=e=>e.start.replaceAll("-","/")+(e.end!==e.start?" – "+e.end.replaceAll("-","/"):"")+(e.time?" ・ "+e.time:"");
+const activeNotices=()=>NOTICES.filter(n=>today>=n.start&&today<=n.end);
+const officialLink=(label,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+function refreshDate(){today=dateKey();$("today").textContent=today.replaceAll("-"," / ");let num=EVENTS.filter(e=>status(e)==="active").length;$("todayEvents").textContent="知識庫記錄 "+num+" 項活動於今日展期內（當日實際開放仍依公告）";let ns=activeNotices();$("notices").hidden=!ns.length;$("notices").innerHTML=ns.map(n=>'<span>提醒：'+esc(n.text)+' '+officialLink("官方資訊",n.url)+'</span>').join("");}
+function showFloor(id){let f=FLOORS.find(f=>f.id===id);if(!f)return;currentFloor=id;$("floorlist").innerHTML=FLOORS.map(x=>'<button class="floor-btn '+(x.id===id?"active":"")+'" data-floor="'+x.id+'" aria-pressed="'+(x.id===id)+'"><b>'+x.id+'</b><span>'+esc(x.short)+'</span></button>').join("");$("floorDetail").innerHTML='<div class="floor-heading"><div class="floor-number">'+f.id+'</div><h3>'+esc(f.name)+'</h3></div><p>'+esc(f.desc)+'</p><div>'+f.tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("")+'</div><div class="zones">'+f.zones.map((z,i)=>'<button class="zone" data-zone="'+i+'"><span><b>'+esc(z.name)+'</b><small>'+esc(z.desc)+'</small></span><em aria-hidden="true">›</em></button>').join("")+'</div><div class="floorlinks">'+officialLink("平面圖",FLOOR)+officialLink("實際環景",VR)+'</div>'; }
+function showZone(f,z){lastFloor=f.id;lastZone=z;$("dialogBody").innerHTML='<p class="small">'+esc(f.id)+' ・ '+esc(f.name)+'</p><h2>'+esc(z.name)+'</h2><p>'+esc(z.desc)+'</p>'+officialLink("官方空間與服務資訊",z.url)+'<p class="small">請依館方公告與現場標示確認實際配置。</p><button class="btn" id="zoneAsk" type="button">詢問導覽員</button>';$("detailDialog").showModal();$("zoneAsk").onclick=()=>{$("detailDialog").close();ask("介紹"+z.name);$("chat").scrollIntoView({behavior:"smooth"});};}
+function showEvents(filter=eventFilter){eventFilter=filter;let list=EVENTS.filter(e=>filter==="all"||status(e)===filter).sort((a,b)=>a.start.localeCompare(b.start));$("filters").querySelectorAll("button").forEach(b=>{b.classList.toggle("active",b.dataset.filter===filter);b.setAttribute("aria-pressed",String(b.dataset.filter===filter));});const seal={active:"展",upcoming:"待",past:"畢"};$("eventGrid").innerHTML=list.length?list.map(e=>'<details class="env '+status(e)+'"><summary><span class="flap" aria-hidden="true"></span><span class="stamp" aria-hidden="true">'+esc(e.kind)+'</span><span class="postmark" aria-hidden="true">'+esc(e.start.slice(0,4))+'<br>'+esc(e.start.slice(5).replace("-","/"))+'</span><span class="addr"><small>致 親愛的讀者　'+esc(statusLabel[status(e)])+'</small><b>'+esc(e.title)+'</b><em>'+esc(e.floor+" ・ "+e.place)+'</em></span><span class="seal" aria-hidden="true">'+seal[status(e)]+'</span><span class="hint">拆開信封 ▾</span></summary><div class="letter"><h3>'+esc(e.title)+'</h3><p class="when">'+esc(dateText(e))+(e.time?'　'+esc(e.time):'')+'</p><p>'+esc(e.desc)+'</p>'+officialLink("官方活動公告／報名",e.url)+'</div></details>').join(""):'<div class="empty">這份知識庫目前沒有符合的活動記錄。可查看 '+officialLink("官網最新消息",OFFICIAL)+'。</div>';}
+const FEATURES=FLOORS.flatMap(f=>f.zones.filter(z=>z.icon).map(z=>({f,z})));
+function showFeatures(){$("featureGrid").innerHTML=FEATURES.map(({f,z},i)=>'<details class="drawer"><summary><span class="label"><small>'+esc(f.id)+'</small>'+esc(z.name)+'</span><span class="knob" aria-hidden="true"></span></summary><div class="card"><div class="ico" aria-hidden="true">'+esc(z.icon)+'</div><h3>'+esc(z.name)+'</h3><p class="callno">索引號 '+esc(f.id)+' ・ '+esc(f.name)+'</p><p>'+esc(z.desc)+'</p><div class="actions"><button type="button" class="chip" data-feature="'+i+'">查看樓層與空間</button>'+officialLink("官方介紹",z.url)+'</div></div></details>').join("");}
+function showRoutes(){$("routeGrid").innerHTML=ROUTES.map((r,i)=>'<article class="route"><span class="ribbon" aria-hidden="true"></span><small class="cardhead">BORROWER\u2019S CARD ・ 導覽借閱證</small><h3>'+esc(r.title)+'</h3><p>'+esc(r.desc)+'</p><ol class="due">'+r.steps.map(([id,n],k)=>'<li><span class="no">'+(k+1)+'</span><span class="fl">'+esc(id)+'</span><span class="nm">'+esc(n)+'</span></li>').join("")+'</ol><button class="btn" data-route="'+i+'">開始這條導覽</button></article>').join("");}
+function score(q,keys){return keys.reduce((sum,k)=>{let n=normalize(k);return q.includes(n)?sum+Math.max(1,n.length):sum;},0);}
+function result(text,links=[],floor=null,zone=null){return {text,links,floor,zone};}
+function routeAnswer(r){return result("推薦路線｜"+r.title+"\n"+r.desc+"\n\n"+r.steps.map((s,i)=>(i+1)+". "+s.join("｜")).join("\n")+"\n\n這是參訪順序建議；實際路線請依平面圖與現場標示。",[["官方樓層圖",FLOOR],["360° 環景",VR]],r.steps[0][0]);}
+function eventAnswer(events,headline){return result(events.length?headline+"\n\n"+events.slice(0,8).map(e=>e.title+"\n"+e.floor+" "+e.place+"｜"+dateText(e)+"（"+statusLabel[status(e)]+"）").join("\n\n")+"\n\n日期僅代表已知公告展期或場次，實際開放與報名以官網為準。":"目前知識庫沒有符合條件的活動。請查看官網最新消息，可能有較新的公告。",events.length?[...events.slice(0,4).map(e=>[e.title,e.url]),["更多活動",OFFICIAL]]:[["官方最新消息",OFFICIAL]]);}
+function floorAnswer(f){return result(f.id+"｜"+f.name+"\n"+f.desc+"\n\n館藏與服務： "+f.tags.join("、")+"。\n\n區域：\n"+f.zones.map(z=>"• "+z.name+"："+z.desc).join("\n"),[["樓層平面圖",FLOOR],["360° 環景",VR]],f.id);}
+function zoneAnswer(f,z){return result(f.id+"｜"+z.name+"\n"+z.desc,[["官方說明",z.url],["樓層平面圖",FLOOR]],f.id,z);}
+function extractFloor(q){const map=[["B3",["b3","地下三樓","地下3樓","負三樓"]],["B2",["b2","地下二樓","地下2樓","負二樓"]],["B1",["b1","地下一樓","地下1樓","負一樓"]],["5F",["5f","五樓","5樓","5層","f5"]],["4F",["4f","四樓","4樓","4層","f4"]],["3F",["3f","三樓","3樓","3層","f3"]],["2F",["2f","二樓","2樓","2層","f2"]],["1F",["1f","一樓","1樓","1層","f1"]]];return map.find(([id,ks])=>ks.some(k=>q.includes(k)))?.[0]||null;}
+function answer(input) {
+ let q=normalize(input),fid=extractFloor(q),f=fid?FLOORS.find(x=>x.id===fid):null;
+ if(!q)return result("請輸入想了解的樓層、服務或活動。");
+ if(/^(你好|您好|hi|hello|嗨|hey)$/.test(q))return result("你好！我是成圖智慧導覽員。可以問我：「今天有什麼活動？」、「3樓有什麼？」、「德國書房在哪裡？」或「如何預約討論室？」");
+ if(/^(謝謝|感謝|thanks|thankyou)$/.test(q))return result("不客氣，祝你在成圖有美好的探索時光！");
+ if(/(今天|現在|目前|近期|最近|本日|正在|明天|即將|未來|下週|過期|已結束|寒假).*(活動|展覽|影展|講座|展|電影|好逛)|(?:活動|展覽|影展|電影).*(今天|現在|近期|最近|即將|未來|已結束|寒假)/.test(q)||/^(活動|展覽|有什麼活動|有什麼展覽|events|exhibition|whatsontoday)$/.test(q)){
+  let mode=/即將|未來|下週|寒假|近期|最近/.test(q)?"upcoming":/過期|已結束/.test(q)?"past":"active";
+  if(/明天/.test(q)){let d=new Date(Date.now()+86400000),key=dateKey(d);return eventAnswer(EVENTS.filter(e=>status(e,key)==="active"),"明天（"+key+"）已知展期／場次");}
+  let ev=EVENTS.filter(e=>status(e)===mode&&(!fid||e.floor===fid));if(/電影|影展/.test(q))ev=ev.filter(e=>e.kind==="電影");return eventAnswer(ev,mode==="active"?"今天已知的活動":mode==="upcoming"?"已知即將舉辦的活動":"已結束的活動");
+ }
+ if(/(現在|今天|近期|最近|明天|目前).*(公告|管制|施工|噪音|提醒)|期末考|人數上限|施工/.test(q)){let ns=activeNotices();return result(ns.length?"今日已知的服務提醒：\n"+ns.map(n=>"• "+n.text).join("\n"):"這份知識庫未列出今日特殊公告，請查閱最新官網公告。",[...ns.map(n=>["官方公告",n.url]),["最新消息",OFFICIAL]]);}
+ if(/活動|展覽|電影|影展|講座/.test(q)){
+   let ev=EVENTS.map(e=>({e,s:score(q,e.keywords)})).filter(x=>x.s>0&&(!fid||x.e.floor===fid)).sort((a,b)=>Number(status(a.e)==="past")-Number(status(b.e)==="past")||b.s-a.s).map(x=>x.e);
+   if(ev.length)return eventAnswer(ev,"找到下列相關活動");
+   if(fid)return eventAnswer(EVENTS.filter(e=>e.floor===fid&&status(e)!=="past"),fid+" 已知活動");
+   if(/^有什麼|^有哪些|^活動|^展覽/.test(q))return eventAnswer(EVENTS.filter(e=>status(e)==="active"),"今日已知活動");
+ }
+ if(/(第一次|初次|新生|導覽路線|參觀路線|怎麼逛|推薦路線|特色路線|小旅行|howtoexplore|firstvisit)/.test(q)){
+   let routes=ROUTES.map(r=>({r,s:score(q,r.keywords)})).sort((a,b)=>b.s-a.s);return routeAnswer(routes[0].r);
+ }
+ if(/^(特色|特色空間|特殊點|秘境|有什麼特色|特別的地方|特色景點|hidden gems)$/.test(q))return routeAnswer(ROUTES[2]);
+ if(/安靜|自習|自修|準備考試|想讀書|讀書地方|唸書|念書|quiet/.test(q)&&!fid){let note=activeNotices().filter(n=>n.text.includes("聲響"));return result("如果你想安靜讀書，可先到 B1 自修區了解座位，或探索4F悅讀區及其他一般閱覽座位。5F偏研究及論文資源，研究小間需符合資格。\n"+(note.length?"目前提醒："+note.map(n=>n.text).join("；"):"")+"\n祈禱與靜心區不是一般閱讀或睡覺空間。",[["開放時間",HOURS],["樓層圖",FLOOR]],"B1");}
+ if(/(預約|資格|借用).*(研究小間)|研究小間.*(預約|資格|借用)/.test(q))return result("研究小間位於5F。2026/12/29 起新增大學部學生可線上預約的短時型研究小間；不同研究小間資格與使用時段請依最新版官方規定。",[["研究小間規定",facility("carrel")],["新制公告",news(6704)],["空間預約",SPACE]],"5F");
+ if(/開館|閉館|幾點關|幾點開|現在有開|營業時間|hours/.test(q)&&!/咖啡|品藏/.test(q)){let s=SERVICES[1];let ns=activeNotices().filter(n=>n.text.includes("閉館"));return result(s.text+(ns.length?"\n\n今日特殊提醒："+ns.map(n=>n.text).join("；"):""),s.links);}
+ if(/(這裡|那裡|這個|那個|該區|這個區域|它|這間).*(預約|使用|在哪|做什麼|規定|可以)|^(在哪裡|在哪|要預約嗎|需要預約嗎|有什麼特色|怎麼使用|怎麼去)$/.test(q)){
+   if(lastZone&&lastFloor)return zoneAnswer(FLOORS.find(x=>x.id===lastFloor),lastZone);
+   if(lastFloor)return floorAnswer(FLOORS.find(x=>x.id===lastFloor));
+ }
+ const num=q.match(/(?:分類號|索書號)?([0-9]{3})(?:\.[0-9]+)?/);
+ if(num&&/書|分類|索書/.test(q)){let n=Number(num[1]),id=n<400?"3F":n<=732?"4F":"5F";return result("中文圖書分類號 "+num[1]+" 對應 "+id+"。請先查館藏目錄確認實際館藏地與索書號。",[["館藏目錄",CAT]],id);}
+ let zoneHits=FLOORS.flatMap(f=>f.zones.map(z=>({f,z,s:score(q,[z.name,...z.keywords])}))).filter(x=>x.s>0&&(!fid||x.f.id===fid)).sort((a,b)=>b.s-a.s);
+ let serviceHits=SERVICES.map(s=>({s,n:score(q,s.keys)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
+ if(fid&&(/討論|預約/.test(q)&&/討論/.test(q)))return result(SERVICES[2].text,SERVICES[2].links,fid);
+ if(zoneHits[0]&&(!serviceHits[0]||zoneHits[0].s>=serviceHits[0].n||q.includes(normalize(zoneHits[0].z.name))))return zoneAnswer(zoneHits[0].f,zoneHits[0].z);
+ if(f)return floorAnswer(f);
+ if(serviceHits[0])return result(serviceHits[0].s.text,serviceHits[0].s.links);
+ if(/所有樓層|各樓層|全部樓層|樓層介紹|樓層有什麼|樓層|all floors/.test(q))return result("總圖樓層索引：\n"+FLOORS.map(f=>f.id+"｜"+f.short).join("\n")+"\n你可以點選左側樓層或詢問某個樓層。",[["官方樓層圖",FLOOR]]);
+ if(/特色|特殊|好逛|推薦|景點|秘境/.test(q))return routeAnswer(ROUTES[2]);
+ if(/今天|活動|展覽|whatson/.test(q))return eventAnswer(EVENTS.filter(e=>status(e)==="active"),"今日已知活動");
+ return result("這個問題超出目前已整理的知識庫，我不想亂猜。你可以改問特定樓層、特色空間、展覽、館藏、入館或預約方式，也可直接洽圖書館服務台（06-2757575 分機65760）。",[["成大圖書館官網",BASE],["官方最新消息",OFFICIAL]]);
+}
+function appendMessage(who,text,links=[],floor=null){let row=document.createElement("div");row.className="message "+who;if(who==="bot"){let av=document.createElement("span");av.className="avatar";av.textContent="成";av.setAttribute("aria-label","導覽員");row.appendChild(av);}let b=document.createElement("div");b.className="bubble";b.textContent=text;if(links.length||floor){let area=document.createElement("div");area.className="chatlinks";if(floor){let button=document.createElement("button");button.type="button";button.textContent="探索 "+floor;button.onclick=()=>{showFloor(floor);$("explore").scrollIntoView({behavior:"smooth"});};area.appendChild(button);}links.forEach(([title,url])=>{let a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=title+" ↗";area.appendChild(a);});b.appendChild(area);}row.appendChild(b);$("messages").appendChild(row);$("messages").scrollTop=$("messages").scrollHeight;}
+function ask(input){let q=input.trim();if(!q)return;refreshDate();appendMessage("user",q);let r=answer(q);if(r.floor){lastFloor=r.floor;lastZone=r.zone||null;showFloor(r.floor);}appendMessage("bot",r.text,r.links,r.floor);}
+function resetChat(){lastFloor=null;lastZone=null;$("messages").replaceChildren();appendMessage("bot","嗨！我是成圖的智慧導覽員。你可以問我樓層、特色空間、館藏位置、今天的活動，或請我推薦一條路線。");}
+$("floorlist").addEventListener("click",e=>{const b=e.target.closest("[data-floor]");if(b){showFloor(b.dataset.floor);lastFloor=b.dataset.floor;lastZone=null;}});
+$("floorDetail").addEventListener("click",e=>{const b=e.target.closest("[data-zone]");if(b){let f=FLOORS.find(x=>x.id===currentFloor);showZone(f,f.zones[Number(b.dataset.zone)]);}});
+$("featureGrid").addEventListener("click",e=>{const b=e.target.closest("[data-feature]");if(b){let {f,z}=FEATURES[Number(b.dataset.feature)];showFloor(f.id);showZone(f,z);}});
+$("routeGrid").addEventListener("click",e=>{const b=e.target.closest("[data-route]");if(b){let r=ROUTES[Number(b.dataset.route)],a=routeAnswer(r);appendMessage("user","我想走「"+r.title+"」");appendMessage("bot",a.text,a.links,a.floor);showFloor(a.floor);lastFloor=a.floor;lastZone=null;$("chat").scrollIntoView({behavior:"smooth"});}});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(b){refreshDate();showEvents(b.dataset.filter);}});
+// 直接按鈕與鍵盤事件，不依賴表單提交或編輯平台 SDK。
+let chatComposing=false;
+function submitTypedQuestion(){
+ const field=$("question"),q=field.value.trim();
+ if(!q){field.focus();return;}
+ try{
+  ask(q);
+  field.value="";
+ }catch(err){
+  console.error("導覽問答發生錯誤",err);
+  appendMessage("bot","抱歉，問答暫時無法使用。請重新輸入問題，或查看圖書館官網。",[["成大圖書館官網",BASE]]);
+ }
+ field.focus();
+}
+$("sendChat").addEventListener("click",submitTypedQuestion);
+$("question").addEventListener("compositionstart",()=>{chatComposing=true;});
+$("question").addEventListener("compositionend",()=>{chatComposing=false;});
+$("question").addEventListener("keydown",e=>{
+ if(e.key!=="Enter"||e.isComposing||e.keyCode===229||chatComposing)return;
+ e.preventDefault();
+ if(!e.repeat)submitTypedQuestion();
+});
+$("closeDetailDialog").addEventListener("click",()=>$("detailDialog").close());
+$("resetChat").addEventListener("click",resetChat);
+const QUICK=["今天有什麼活動？","我想安靜讀書","德國書房在哪？","如何預約討論室？","第一次來怎麼逛？","外校人士能進館嗎？"];
+$("quick").innerHTML=QUICK.map(q=>'<button type="button" class="chip">'+esc(q)+'</button>').join("");$("quick").addEventListener("click",e=>{let b=e.target.closest("button");if(b)ask(b.textContent);});
+refreshDate();showFloor("1F");showEvents();showFeatures();showRoutes();resetChat();setInterval(()=>{let key=dateKey();if(key!==today){refreshDate();showEvents();}},60000);
+</script>
+  <script>
+(function(){var c=['#8a2a35','#2f6b5c','#27415f','#6b4a2b','#5a3a62','#a2562f','#3d5a3a','#7a2f2f'],s=document.getElementById('shelf');
+for(var i=0;i<28;i++){var d=document.createElement('div');d.className='spine'+(i==19?' lean':'');d.style.height=(40+((i*37)%7)*8)+'px';d.style.background=c[(i*3)%8];s.appendChild(d)}})();
+</script>
+ </body>
+</html>
